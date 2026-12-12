@@ -1,0 +1,70 @@
+{
+  "verdict": "flagged",
+  "findings": [
+    {
+      "ingredient": "Yohimbe bark extract",
+      "jurisdiction": "EU",
+      "severity": "prohibited",
+      "rule": "Regulation (EC) 1925/2006 Annex III Part A",
+      "matched_name": "Yohimbe bark",
+      "note": ""
+    },
+    {
+      "ingredient": "1,3-DMAA",
+      "jurisdiction": "US",
+      "severity": "prohibited",
+      "rule": "FDA Ingredient Directory: DMAA",
+      "matched_name": "DMAA",
+      "note": "FDA states it is not lawful in supplements."
+    },
+    {
+      "type": "disease_claim_en",
+      "jurisdiction": "US",
+      "severity": "high",
+      "rule": "21 CFR 101.93(g) (disease claims)",
+      "evidence": "reverse diabetes"
+    },
+    {
+      "type": "disease_claim_en",
+      "jurisdiction": "EU",
+      "severity": "high",
+      "rule": "Regulation (EU) 1169/2011 Art. 7(3)",
+      "evidence": "reverse diabetes"
+    }
+  ],
+  "sources": [
+    {
+      "source": "FDA rules snapshot (curated, not exhaustive)",
+      "jurisdiction": "US",
+      "status": "checked",
+      "detail": "",
+      "reference": "https://cacmap.fda.gov/food/dietary-supplements/dietary-supplement-products-ingredients"
+    },
+    {
+      "source": "EU Regulation 1925/2006 Annex III snapshot (Part A only)",
+      "jurisdiction": "EU",
+      "status": "checked",
+      "detail": "",
+      "reference": "https://eur-lex.europa.eu/eli/reg/2006/1925/2025-11-26/eng"
+    },
+    {
+      "source": "MFDS blocked ingredients for overseas direct purchase",
+      "jurisdiction": "KR",
+      "status": "not_configured",
+      "detail": "Set MFDS_BLOCKED_INGREDIENT_API_URL + DATA_GO_KR_SERVICE_KEY",
+      "reference": "https://www.data.go.kr/data/15132686/openapi.do"
+    },
+    {
+      "source": "FoodSafetyKorea blocked overseas products (I2715)",
+      "jurisdiction": "KR",
+      "status": "not_configured",
+      "detail": "Set FOODSAFETYKOREA_KEY",
+      "reference": "http://openapi.foodsafetykorea.go.kr/api/{key}/I2715/json/{start}/{end}"
+    }
+  ],
+  "ingredients_checked": 3,
+  "claim_text_checked": true,
+  "limits": "Not checked: EU Novel Food status, authorised health-claim register, dose limits.",
+  "disclaimer": "Screening aid only. Not legal, medical or regulatory advice. 'no_match' means nothing matched in the sources marked 'checked'; it is not a clearance.",
+  "provider": "ClearLabel Labs / InventorINTP"
+}

@@ -1,0 +1,121 @@
+openapi: 3.0.3
+info:
+  title: Global Supplement Compliance API
+  description: 'US + EU + Korea supplement ingredient and claim screening by ClearLabel
+    Labs / InventorINTP.
+
+
+    This API provides automated screening / reference lookup only and does NOT constitute
+    legal, regulatory, medical, or compliance advice. Absence of a match (''not found''
+    / ''pass'') does not guarantee legal compliance or absence of restrictions. Users
+    are solely responsible for independent verification against official sources and
+    qualified legal counsel.'
+  version: 1.0.0
+paths:
+  /health:
+    get:
+      summary: Health
+      operationId: health_health_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+                title: Response Health Health Get
+  /v1/screen:
+    post:
+      summary: Screen
+      operationId: screen_v1_screen_post
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ScreenRequest'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+                title: Response Screen V1 Screen Post
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+        '401':
+          description: Missing or invalid API key
+      security:
+      - ApiKeyAuth: []
+components:
+  schemas:
+    HTTPValidationError:
+      properties:
+        detail:
+          items:
+            $ref: '#/components/schemas/ValidationError'
+          type: array
+          title: Detail
+      type: object
+      title: HTTPValidationError
+    ScreenRequest:
+      properties:
+        ingredients:
+          items:
+            type: string
+            maxLength: 300
+          type: array
+          maxItems: 200
+          title: Ingredients
+          example:
+          - Vitamin C
+          - Yohimbe bark
+        claim_text:
+          type: string
+          maxLength: 20000
+          title: Claim Text
+          default: ''
+          example: Cures diabetes naturally.
+      type: object
+      title: ScreenRequest
+    ValidationError:
+      properties:
+        loc:
+          items:
+            anyOf:
+            - type: string
+            - type: integer
+          type: array
+          title: Location
+        msg:
+          type: string
+          title: Message
+        type:
+          type: string
+          title: Error Type
+        input:
+          title: Input
+        ctx:
+          type: object
+          title: Context
+      type: object
+      required:
+      - loc
+      - msg
+      - type
+      title: ValidationError
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: X-API-Key
+servers:
+- url: http://localhost:8000
+  description: Replace with your deployment URL
