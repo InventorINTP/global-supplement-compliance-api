@@ -1,0 +1,43 @@
+{
+  "title": "Global Supplement Compliance API",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "ingredients": {
+      "title": "Ingredients",
+      "description": "Ingredient names",
+      "type": "array",
+      "editor": "stringList",
+      "prefill": [
+        "Yohimbe bark"
+      ]
+    },
+    "claim_text": {
+      "title": "Claim text",
+      "description": "Label or ad copy to screen",
+      "type": "string",
+      "editor": "textarea"
+    },
+    "mfdsBlockedIngredientApiUrl": {
+      "title": "mfdsBlockedIngredientApiUrl",
+      "description": "Exported as MFDS_BLOCKED_INGREDIENT_API_URL. Optional.",
+      "type": "string",
+      "editor": "textfield"
+    },
+    "dataGoKrServiceKey": {
+      "title": "dataGoKrServiceKey",
+      "description": "Stored encrypted; exported as DATA_GO_KR_SERVICE_KEY.",
+      "type": "string",
+      "editor": "textfield",
+      "isSecret": true
+    },
+    "foodSafetyKoreaKey": {
+      "title": "foodSafetyKoreaKey",
+      "description": "Stored encrypted; exported as FOODSAFETYKOREA_KEY.",
+      "type": "string",
+      "editor": "textfield",
+      "isSecret": true
+    }
+  },
+  "required": []
+}
