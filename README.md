@@ -2,6 +2,53 @@
 
 *by ClearLabel Labs / InventorINTP*
 
+[![RapidAPI — free tier 100 requests/month](https://img.shields.io/badge/RapidAPI-Try%20free%20%C2%B7%20100%20req%2Fmo-0072FF?logo=rapid&logoColor=white)](https://rapidapi.com/inventorintp/api/global-supplement-compliance-api)
+
+**▶ Try it on RapidAPI — free tier 100 requests/month, hosted and key-managed by RapidAPI:** <https://rapidapi.com/inventorintp/api/global-supplement-compliance-api>
+
+### 30-second quickstart (RapidAPI — no deploy)
+
+Subscribe to the free BASIC plan on [RapidAPI](https://rapidapi.com/inventorintp/api/global-supplement-compliance-api), copy your `x-rapidapi-key`, then run:
+
+```bash
+curl -s -X POST "https://global-supplement-compliance-api.p.rapidapi.com/v1/screen" \
+  -H "content-type: application/json" \
+  -H "x-rapidapi-host: global-supplement-compliance-api.p.rapidapi.com" \
+  -H "x-rapidapi-key: YOUR_RAPIDAPI_KEY" \
+  -d '{"ingredients":["Vitamin C","Yohimbe bark extract","1,3-DMAA"],"claim_text":"Our capsules reverse diabetes."}'
+```
+
+```python
+import requests
+
+response = requests.post(
+    "https://global-supplement-compliance-api.p.rapidapi.com/v1/screen",
+    headers={
+        "content-type": "application/json",
+        "x-rapidapi-host": "global-supplement-compliance-api.p.rapidapi.com",
+        "x-rapidapi-key": "YOUR_RAPIDAPI_KEY",
+    },
+    json={
+        "ingredients": ["Vitamin C", "Yohimbe bark extract", "1,3-DMAA"],
+        "claim_text": "Our capsules reverse diabetes.",
+    },
+    timeout=60,
+)
+print(response.json()["verdict"])
+# → "flagged"
+```
+
+**Plans**
+
+| Plan | Price | Requests / month |
+|---|---|---|
+| BASIC | $0 | 100 |
+| PRO | $19 | 2,000 |
+| ULTRA | $79 | 15,000 |
+
+Quotas are enforced per month with no overage fee: a request beyond the quota is refused until the next period. The free-tier backend runs on a Render instance that may sleep when idle, so the first call after a quiet period can take ~15–30 s; later calls are fast.
+
+
 ## Catch the ingredient, and the sentence
 
 A supplement listing can fail for two reasons: an ingredient that one market will not accept, and marketing copy that sounds like a medicine. This API screens both in one request across the US, EU and Korea.
@@ -15,7 +62,7 @@ A supplement listing can fail for two reasons: an ingredient that one market wil
 > **Disclaimer.** This API provides automated screening / reference lookup only and does NOT constitute legal, regulatory, medical, or compliance advice. Absence of a match ('not found' / 'pass') does not guarantee legal compliance or absence of restrictions. Users are solely responsible for independent verification against official sources and qualified legal counsel.
 
 
-## Quick start
+## Run locally (self-host)
 
 ```bash
 pip install -r requirements-dev.txt
@@ -160,3 +207,20 @@ lists need one 활용신청 (data.go.kr) and one FoodsafetyKorea key; until then
 This API provides automated screening / reference lookup only and does NOT constitute legal, regulatory, medical, or compliance advice. Absence of a match ('not found' / 'pass') does not guarantee legal compliance or absence of restrictions. Users are solely responsible for independent verification against official sources and qualified legal counsel.
 
 Every response repeats this text in its `disclaimer` field.
+
+---
+
+## More regulatory APIs from ClearLabel Labs
+
+| API | What it screens | RapidAPI |
+|---|---|---|
+| **Regulatory Data API** | Korea MFDS cosmetics + food recalls / inspection failures / enforcement, openFDA aesthetic devices, SEC EDGAR — REST + MCP | [Try free](https://rapidapi.com/inventorintp/api/regulatory-data-api) |
+| **Global Cosmetic Compliance API** | Cosmetic ingredients across US, EU CosIng and Korea MFDS Notice 2026-19 | [Try free](https://rapidapi.com/inventorintp/api/global-cosmetic-compliance-api) |
+| **Global Supplement Compliance API** | Supplement ingredients and disease claims (US FDA / EU / Korea) | [Try free](https://rapidapi.com/inventorintp/api/global-supplement-compliance-api) |
+| **FDA MedSpa Device Warning API** | 510(k) clearances, MAUDE adverse events, recalls, warning letters | [Try free](https://rapidapi.com/inventorintp/api/fda-medspa-device-warning-api) |
+| **US Healthcare HIPAA FTC Guard** | HIPAA PHI and FTC 16 CFR 465 pre-publication check for review replies and promotions | [Try free](https://rapidapi.com/inventorintp/api/us-healthcare-hipaa-ftc-guard) |
+| **Global Sanctions KYB Bridge** | OFAC SDN, EU list, GLEIF LEI, Korea NTS/FSC registry | [Try free](https://rapidapi.com/inventorintp/api/global-sanctions-kyb-bridge) |
+| **Korea Supplement Verify API** | 46,807 MFDS health-functional-food products | [Try free](https://rapidapi.com/inventorintp/api/korea-supplement-verify-api1) |
+| **Korea Business Verify API** | NTS business registration status, single + batch (100) | [Try free](https://rapidapi.com/inventorintp/api/korea-business-verify-api) |
+
+All are free to try (100 requests / month) and live on RapidAPI.
